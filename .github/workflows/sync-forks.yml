@@ -1,0 +1,36 @@
+name: Sync forks
+
+on:
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: sync-forks
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Sync forks with MarlonXDev
+        env:
+          GH_TOKEN: ${{ secrets.FORK_SYNC_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::warning::FORK_SYNC_TOKEN is not set"
+            exit 0
+          fi
+          fail=0
+          for repo in NyrexVJ NyrexVJ-Plugins nyrexvj-link-bridge; do
+            if gh repo sync "NyrexVJ-Studio/$repo" --source "MarlonXDev/$repo"; then
+              echo "$repo synced"
+            else
+              echo "::error::$repo could not be synced"
+              fail=1
+            fi
+          done
+          exit $fail
