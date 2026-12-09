@@ -8,7 +8,7 @@
   <img src="https://komarev.com/ghpvc/?username=NyrexVJ-Studio&style=for-the-badge&color=ff8a3d&label=views" alt="Views">
 </p>
 
-hey, this is the home of **NyrexVJ** 🎛️<br>
+hey, this is the home of **NyrexVJ**<br>
 a free VJ program for live visuals. C++ and OpenGL, no game engine, runs on Windows and Linux.
 
 the code lives on [@MarlonXDev](https://github.com/MarlonXDev), the repos here are synced copies so everything is in one place.
